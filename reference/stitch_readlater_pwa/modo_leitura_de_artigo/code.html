@@ -1,0 +1,390 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Folio — Modo Leitura de Artigo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2A4900',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#3F6212',
+        'on-primary-container': '#E8F5D6',
+        'secondary': '#AC3400',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE8',
+        'on-secondary-container': '#5D1900',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F4F6F3',
+        'on-background': '#1A1C16',
+        'surface': '#F4F6F3',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EDF0EA',
+        'surface-container': '#E4E8DF',
+        'surface-container-high': '#DCE1D6',
+        'on-surface': '#1A1C16',
+        'on-surface-variant': '#43493B',
+        'outline': '#74796A',
+        'outline-variant': '#C4C9B7',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=IBM+Plex+Mono:wght@500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-surface-container-lowest flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Reading Progress Bar -->
+    <div class="w-full h-1 bg-surface-container-low sticky top-0 z-30">
+      <div class="h-1 bg-primary w-2/5" aria-hidden="true"></div>
+    </div>
+
+    <!-- Contextual Detail Header -->
+    <header class="sticky top-1 z-20 bg-surface-container-lowest border-b border-outline-variant px-page-margin py-md flex items-center justify-between gap-sm">
+      <a href="../lista-de-links/ListaDeLinks.html" class="inline-flex items-center gap-xs text-on-surface hover:text-primary font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg">Voltar</span>
+      </a>
+
+      <div class="flex items-center gap-xs">
+        <button id="font-toggle-btn" type="button" aria-label="Abrir controles de fonte e tema" aria-expanded="true" aria-controls="reader-settings-panel" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-on-surface-variant hover:bg-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">text_fields</span>
+        </button>
+
+        <button id="reader-fav-btn" type="button" aria-label="Remover dos favoritos" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-on-surface-variant hover:bg-secondary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+        </button>
+
+        <button id="reader-done-btn" type="button" aria-label="Marcar como lido" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-on-surface-variant hover:bg-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Reader Appearance Menu (Fonte e Tema) -->
+    <section id="reader-settings-panel" aria-label="Aparência da leitura" class="mx-page-margin mt-md p-md bg-surface-container-low border border-outline-variant rounded-md flex flex-col gap-md">
+      <!-- Font Size & Family Row -->
+      <div class="flex items-center justify-between gap-md">
+        <div class="flex items-center gap-xs" role="group" aria-label="Tamanho da fonte">
+          <button type="button" data-size="sm" aria-pressed="false" class="size-btn px-md py-xs rounded-sm bg-surface-container-lowest text-on-surface-variant border border-outline-variant font-label text-label-md hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-md">A-</span>
+          </button>
+          <button type="button" data-size="md" aria-pressed="true" class="size-btn px-md py-xs rounded-sm bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">A</span>
+          </button>
+          <button type="button" data-size="lg" aria-pressed="false" class="size-btn px-md py-xs rounded-sm bg-surface-container-lowest text-on-surface-variant border border-outline-variant font-label text-label-md hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-md">A+</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-xs" role="group" aria-label="Família da fonte">
+          <button type="button" data-font="sans" aria-pressed="true" class="font-btn px-md py-xs rounded-sm bg-primary text-on-primary font-body text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Sans</span>
+          </button>
+          <button type="button" data-font="serif" aria-pressed="false" class="font-btn px-md py-xs rounded-sm bg-surface-container-lowest text-on-surface-variant border border-outline-variant font-headline text-label-md hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Serifa</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Reading Theme Row (Claro, Sépia, Escuro) -->
+      <div class="grid grid-cols-3 gap-sm" role="group" aria-label="Tema de leitura">
+        <button type="button" data-theme="light" aria-pressed="true" class="theme-btn flex items-center justify-center gap-xs px-sm py-xs rounded-sm bg-surface-container-lowest text-on-surface border-2 border-primary font-label text-label-md transition-colors duration-state-change">
+          <span class="w-3 h-3 rounded-full bg-surface-container-lowest border border-outline" aria-hidden="true"></span>
+          <span data-design-text-token="label-md">Claro</span>
+        </button>
+
+        <button type="button" data-theme="sepia" aria-pressed="false" class="theme-btn flex items-center justify-center gap-xs px-sm py-xs rounded-sm bg-secondary-container text-on-secondary-container border border-outline-variant font-label text-label-md transition-colors duration-state-change">
+          <span class="w-3 h-3 rounded-full bg-secondary-container border border-secondary" aria-hidden="true"></span>
+          <span data-design-text-token="label-md">Sépia</span>
+        </button>
+
+        <button type="button" data-theme="dark" aria-pressed="false" class="theme-btn flex items-center justify-center gap-xs px-sm py-xs rounded-sm bg-on-surface text-surface border border-outline-variant font-label text-label-md transition-colors duration-state-change">
+          <span class="w-3 h-3 rounded-full bg-on-surface border border-outline" aria-hidden="true"></span>
+          <span data-design-text-token="label-md">Escuro</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Article Reader Content -->
+    <main class="px-page-margin pt-lg pb-2xl flex flex-col gap-lg flex-1">
+
+      <!-- View Mode Switcher (Modo Leitura vs Página Web) -->
+      <div role="tablist" aria-label="Modo de visualização do artigo" class="grid grid-cols-2 p-xs bg-surface-container-low border border-outline-variant rounded gap-xs">
+        <button id="tab-reader" role="tab" aria-selected="true" aria-controls="panel-reader" type="button" class="mode-tab inline-flex items-center justify-center gap-xs px-md py-xs rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">article</span>
+          <span data-design-text-token="label-md">Modo leitura</span>
+        </button>
+
+        <button id="tab-web" role="tab" aria-selected="false" aria-controls="panel-web" type="button" class="mode-tab inline-flex items-center justify-center gap-xs px-md py-xs rounded-sm text-on-surface-variant font-label text-label-md transition-colors duration-state-change hover:text-on-surface">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">language</span>
+          <span data-design-text-token="label-md">Página web</span>
+        </button>
+      </div>
+
+      <!-- Panel 1: Modo Leitura (Default Visible) -->
+      <div id="panel-reader" role="tabpanel" aria-labelledby="tab-reader" class="flex flex-col gap-lg">
+        <!-- Article Meta -->
+        <div class="flex flex-col gap-sm">
+          <div class="flex items-center gap-sm flex-wrap">
+            <span data-design-text-token="label-md" class="px-sm py-xs rounded-sm bg-surface-container-low text-primary font-label text-label-md">#arquitetura</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">nexojornal.com.br · 8 min</span>
+          </div>
+
+          <h1 data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-on-surface text-balance">
+            Como as cidades brasileiras estão redesenhando calçadas para o calor extremo
+          </h1>
+
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Por Marina Costa · Salvo há 2 horas · Offline pronto
+          </p>
+        </div>
+
+        <hr class="border-outline-variant">
+
+        <!-- Article Body -->
+        <article id="article-body" class="flex flex-col gap-lg max-w-prose">
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">
+            Durante décadas, o desenho das calçadas nas capitais brasileiras seguiu uma lógica simples: concreto impermeável, pouca sombra e prioridade absoluta para o escoamento rápido da água da chuva. O problema é que esse mesmo pavimento retém calor por horas após o pôr do sol.
+          </p>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">
+            Em bairros centrais de São Paulo, Recife e Belo Horizonte, medições térmicas recentes registraram diferenças de até nove graus Celsius entre trechos arborizados com piso drenante e quarteirões vizinhos totalmente cinzentos.
+          </p>
+
+          <blockquote class="border-l-2 border-primary pl-lg py-xs my-xs bg-surface-container-low rounded-r-md pr-lg">
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface text-pretty">
+              “Uma calçada pensada para o clima atual funciona como uma pequena floresta linear: ela filtra, refresca e convida à permanência.”
+            </p>
+          </blockquote>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">
+            A mudança começa por intervenções de baixo custo. Jardins de chuva em esquinas estratégicas, substituição de blocos escuros por pisos claros de alta refletância e o alargamento de canteiros já fazem parte de novos códigos de obras municipais.
+          </p>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">
+            Para quem caminha todos os dias até o ponto de ônibus ou a estação de metrô, o impacto não é apenas estético: reduzir a sensação térmica na altura do pedestre torna o transporte público mais viável nos meses mais quentes do ano.
+          </p>
+        </article>
+      </div>
+
+      <!-- Panel 2: Página Web Original (Hidden by default) -->
+      <div id="panel-web" role="tabpanel" aria-labelledby="tab-web" class="hidden flex-col gap-md">
+        <!-- Browser Address Bar -->
+        <div class="flex items-center justify-between gap-sm px-md py-sm bg-surface-container-low border border-outline-variant rounded">
+          <div class="flex items-center gap-xs min-w-0">
+            <span class="material-symbols-outlined text-[16px] text-primary shrink-0" aria-hidden="true">lock</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant truncate">https://nexojornal.com.br/expresso/calcadas-calor</span>
+          </div>
+          <span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0" aria-hidden="true">open_in_new</span>
+        </div>
+
+        <!-- Embedded Original Web Page Frame -->
+        <div class="border border-outline-variant rounded-md overflow-hidden bg-surface-container-lowest flex flex-col">
+          <!-- Site Masthead -->
+          <div class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">NEXO</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Cidades · Expresso</span>
+          </div>
+
+          <!-- Original Web Article Layout -->
+          <div class="p-lg flex flex-col gap-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-secondary">URBANISMO</span>
+            <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface text-balance">
+              Como as cidades brasileiras estão redesenhando calçadas para o calor extremo
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Marina Costa · 02 dez 2026 · Atualizado às 11h40
+            </p>
+            <div class="w-full h-32 rounded bg-surface-container flex items-center justify-center border border-outline-variant">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">Mídia original da página web</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+              Durante décadas, o desenho das calçadas nas capitais brasileiras seguiu uma lógica simples: concreto impermeável, pouca sombra e prioridade absoluta para o escoamento rápido da água da chuva.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- End of Article Actions -->
+      <footer class="pt-lg border-t border-outline-variant flex flex-col gap-sm">
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-sm px-lg py-md rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-primary-container">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+          <span data-design-text-token="label-lg">Concluir leitura e arquivar</span>
+        </button>
+
+        <a href="#original" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-sm px-lg py-md rounded bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-surface-container">
+          <span data-design-text-token="label-lg">Abrir no navegador externo</span>
+        </a>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const tabReader = document.getElementById('tab-reader');
+      const tabWeb = document.getElementById('tab-web');
+      const panelReader = document.getElementById('panel-reader');
+      const panelWeb = document.getElementById('panel-web');
+
+      const activeClasses = 'mode-tab inline-flex items-center justify-center gap-xs px-md py-xs rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-md transition-colors duration-state-change';
+      const inactiveClasses = 'mode-tab inline-flex items-center justify-center gap-xs px-md py-xs rounded-sm text-on-surface-variant font-label text-label-md transition-colors duration-state-change hover:text-on-surface';
+
+      function setMode(mode) {
+        const isReader = mode === 'reader';
+        tabReader.setAttribute('aria-selected', isReader ? 'true' : 'false');
+        tabWeb.setAttribute('aria-selected', isReader ? 'false' : 'true');
+        tabReader.className = isReader ? activeClasses : inactiveClasses;
+        tabWeb.className = isReader ? inactiveClasses : activeClasses;
+
+        panelReader.classList.toggle('hidden', !isReader);
+        panelReader.classList.toggle('flex', isReader);
+        panelWeb.classList.toggle('hidden', isReader);
+        panelWeb.classList.toggle('flex', !isReader);
+      }
+
+      tabReader.addEventListener('click', () => setMode('reader'));
+      tabWeb.addEventListener('click', () => setMode('web'));
+
+      const fontToggleBtn = document.getElementById('font-toggle-btn');
+      const settingsPanel = document.getElementById('reader-settings-panel');
+      const articleBody = document.getElementById('article-body');
+      const readerContainer = document.querySelector('.min-h-screen');
+
+      fontToggleBtn.addEventListener('click', () => {
+        const isHidden = settingsPanel.classList.toggle('hidden');
+        settingsPanel.classList.toggle('flex', !isHidden);
+        fontToggleBtn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+      });
+
+      const sizeBtns = document.querySelectorAll('.size-btn');
+      sizeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const size = btn.dataset.size;
+          sizeBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = active
+              ? 'size-btn px-md py-xs rounded-sm bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change'
+              : 'size-btn px-md py-xs rounded-sm bg-surface-container-lowest text-on-surface-variant border border-outline-variant font-label text-label-md hover:text-on-surface transition-colors duration-state-change';
+          });
+          articleBody.querySelectorAll('p').forEach((p) => {
+            if (p.closest('blockquote')) return;
+            p.classList.remove('text-body-md', 'text-body-lg', 'text-headline-md');
+            p.classList.add(size === 'sm' ? 'text-body-md' : size === 'lg' ? 'text-headline-md' : 'text-body-lg');
+          });
+        });
+      });
+
+      const fontBtns = document.querySelectorAll('.font-btn');
+      fontBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const font = btn.dataset.font;
+          fontBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            const fam = b.dataset.font === 'serif' ? 'font-headline' : 'font-body';
+            b.className = active
+              ? `font-btn px-md py-xs rounded-sm bg-primary text-on-primary ${fam} text-label-md transition-colors duration-state-change`
+              : `font-btn px-md py-xs rounded-sm bg-surface-container-lowest text-on-surface-variant border border-outline-variant ${fam} text-label-md hover:text-on-surface transition-colors duration-state-change`;
+          });
+          articleBody.querySelectorAll('p').forEach((p) => {
+            if (p.closest('blockquote')) return;
+            p.classList.remove('font-body', 'font-headline');
+            p.classList.add(font === 'serif' ? 'font-headline' : 'font-body');
+          });
+        });
+      });
+
+      const themeBtns = document.querySelectorAll('.theme-btn');
+      themeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const theme = btn.dataset.theme;
+          themeBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.classList.toggle('border-2', active);
+            b.classList.toggle('border-primary', active);
+            b.classList.toggle('border', !active);
+            b.classList.toggle('border-outline-variant', !active);
+          });
+          if (theme === 'sepia') {
+            readerContainer.style.backgroundColor = '#FBF3E4';
+            readerContainer.style.color = '#3D2C1E';
+          } else if (theme === 'dark') {
+            readerContainer.style.backgroundColor = '#1A1C16';
+            readerContainer.style.color = '#E4E8DF';
+          } else {
+            readerContainer.style.backgroundColor = '';
+            readerContainer.style.color = '';
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

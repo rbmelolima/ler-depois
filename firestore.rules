@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(uid) {
+      return request.auth != null
+        && request.auth.uid == uid
+        && uid == 'SUBSTITUA_PELO_UID_DO_PROPRIETARIO';
+    }
+
+    function validLink() {
+      let data = request.resource.data;
+      return data.keys().hasOnly([
+          'url', 'domain', 'title', 'tags', 'status', 'favorite', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasAll([
+          'url', 'domain', 'tags', 'status', 'favorite', 'createdAt', 'updatedAt'
+        ])
+        && data.url is string && data.url.size() <= 4096
+        && data.domain is string && data.domain.size() <= 253
+        && (!data.keys().hasAny(['title']) || (data.title is string && data.title.size() <= 500))
+        && data.tags is list && data.tags.size() <= 30
+        && data.status in ['unread', 'reading', 'read', 'archived']
+        && data.favorite is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{uid}/links/{linkId} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && validLink()
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isOwner(uid)
+        && validLink()
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isOwner(uid);
+    }
+  }
+}

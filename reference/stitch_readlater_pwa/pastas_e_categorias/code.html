@@ -1,0 +1,261 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Folio — Pastas e Categorias</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2A4900',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#3F6212',
+        'on-primary-container': '#E8F5D6',
+        'secondary': '#AC3400',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE8',
+        'on-secondary-container': '#5D1900',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F4F6F3',
+        'on-background': '#1A1C16',
+        'surface': '#F4F6F3',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EDF0EA',
+        'surface-container': '#E4E8DF',
+        'surface-container-high': '#DCE1D6',
+        'on-surface': '#1A1C16',
+        'on-surface-variant': '#43493B',
+        'outline': '#74796A',
+        'outline-variant': '#C4C9B7',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=IBM+Plex+Mono:wght@500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="px-page-margin pt-xl pb-md flex items-center justify-between gap-md">
+      <div class="flex flex-col gap-xs">
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">
+          Tags e categorias
+        </h1>
+        <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">
+          6 tags · 24 links salvos
+        </p>
+      </div>
+      <button type="button" aria-label="Criar nova tag" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-xs px-md py-xs rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-md whitespace-nowrap transition-colors duration-state-change hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-[15px] text-primary" aria-hidden="true">add</span>
+        <span data-design-text-token="label-md">Nova tag</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin flex flex-col gap-xl flex-1">
+
+      <!-- Searchbar -->
+      <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" onsubmit="return false;" class="relative flex items-center w-full bg-surface-container-lowest border border-outline-variant rounded px-md py-sm focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px] text-on-surface-variant mr-sm shrink-0" aria-hidden="true">search</span>
+        <input id="tag-search" type="search" aria-label="Filtrar tags e coleções" placeholder="Filtrar tags ou pastas..." class="w-full bg-transparent border-none p-0 font-body text-body-md text-on-surface placeholder:text-outline focus:ring-0 focus:outline-none">
+      </form>
+
+      <!-- Smart Collections Grid -->
+      <section aria-label="Coleções automáticas" class="flex flex-col gap-sm">
+        <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+          Coleções automáticas
+        </h2>
+        <div class="grid grid-cols-2 gap-md items-stretch">
+          <a href="../lista-de-links/ListaDeLinks.html" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-sm hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px] text-secondary" aria-hidden="true">mark_email_unread</span>
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Não lidos</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">5 links</span>
+            </div>
+          </a>
+
+          <a href="../lista-de-links/ListaDeLinks.html" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-sm hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px] text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Favoritos</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">4 links</span>
+            </div>
+          </a>
+
+          <a href="../lista-de-links/ListaDeLinks.html" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-sm hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">bolt</span>
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Leitura rápida</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">7 links · &lt; 5 min</span>
+            </div>
+          </a>
+
+          <a href="../lista-de-links/ListaDeLinks.html" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-sm hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px] text-on-surface-variant" aria-hidden="true">inventory_2</span>
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Arquivados</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">14 links</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Tags List -->
+      <section aria-label="Suas tags" class="flex flex-col gap-sm">
+        <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+          Suas tags
+        </h2>
+
+        <div id="tags-list" class="flex flex-col gap-sm">
+
+          <a href="../lista-de-links/ListaDeLinks.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="tag-item bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex items-center justify-between gap-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-center gap-md min-w-0">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-low text-primary shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tag</span>
+              </span>
+              <div class="min-w-0">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Design de Produto</h3>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">9 links · 3 não lidos</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <a href="../lista-de-links/ListaDeLinks.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="tag-item bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex items-center justify-between gap-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-center gap-md min-w-0">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-low text-primary shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tag</span>
+              </span>
+              <div class="min-w-0">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Arquitetura e Cidades</h3>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">6 links · 2 não lidos</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <a href="../lista-de-links/ListaDeLinks.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="tag-item bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex items-center justify-between gap-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-center gap-md min-w-0">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-low text-primary shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tag</span>
+              </span>
+              <div class="min-w-0">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Inteligência Artificial</h3>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">5 links · 1 não lido</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <a href="../lista-de-links/ListaDeLinks.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="tag-item bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex items-center justify-between gap-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-center gap-md min-w-0">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-low text-primary shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tag</span>
+              </span>
+              <div class="min-w-0">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Tecnologia e Web</h3>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">4 links · todos lidos</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar (Shared Shell) -->
+    <nav aria-label="Navegação principal" class="fixed bottom-0 left-0 right-0 z-20 bg-surface-container-lowest border-t border-outline-variant">
+      <div class="max-w-md mx-auto grid grid-cols-3 h-16">
+        <a href="../lista-de-links/ListaDeLinks.html" class="flex flex-col items-center justify-center gap-xs text-on-surface-variant hover:text-on-surface font-label text-label-md">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">bookmarks</span>
+          <span data-design-text-token="label-md">Biblioteca</span>
+        </a>
+        <a href="PastasECategorias.html" aria-current="page" class="flex flex-col items-center justify-center gap-xs text-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">sell</span>
+          <span data-design-text-token="label-md">Tags</span>
+        </a>
+        <a href="../salvar-link/SalvarLink.html" class="flex flex-col items-center justify-center gap-xs text-on-surface-variant hover:text-on-surface font-label text-label-md">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_circle</span>
+          <span data-design-text-token="label-md">Salvar</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('tag-search');
+      const items = document.querySelectorAll('.tag-item');
+      searchInput.addEventListener('input', () => {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        items.forEach((item) => {
+          item.classList.toggle('hidden', q && !item.textContent.toLowerCase().includes(q));
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

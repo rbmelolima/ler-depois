@@ -1,0 +1,9 @@
+name = "folio-reader-worker"
+main = "src/index.js"
+compatibility_date = "2026-12-02"
+compatibility_flags = ["global_fetch_strictly_public"]
+
+[vars]
+FIREBASE_PROJECT_ID = "configure-seu-projeto"
+ALLOWED_USER_UID = "configure-o-uid-do-proprietario"
+ALLOWED_ORIGINS = "http://localhost:5173,https://seu-dominio.pages.dev"
